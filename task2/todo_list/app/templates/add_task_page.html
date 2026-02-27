@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{{title}}</title>
+    <style>
+        .wrapper{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+            gap: 20px;
+            padding-top: 200px;
+
+            .form-type{
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+
+                button{
+                    height: 30px;
+                    cursor: pointer;
+                    border: none;
+                    background-color: transparent;
+                    background-color: rgb(2, 199, 2);
+                    color: rgb(255, 255, 255);
+                    font-weight: 700;
+                    border-radius: 5px;
+                    transition: all 0.1s;
+                }
+
+                button:hover{
+                    opacity: 0.7;
+                }
+
+                input{
+                    width: 300px;
+                    height: 25px;
+                    padding: 5px;
+                }
+
+                textarea{
+                    padding: 5px;
+                    width: 300px;
+                    height: 80px;
+                }
+            }
+        }
+    </style>
+</head>
+{% include "header.html" %}
+<body>
+    <div class="wrapper">
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-type">
+                <label for="">Название задачи</label>
+                <input type="text" name="title">
+            </div>
+
+            <div class="form-type">
+                <label for="">Описание задачи</label>
+                <textarea name="description"></textarea>
+            </div>
+
+            <div class="form-type">
+                <button type="submit">
+                    Добавить задачу
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

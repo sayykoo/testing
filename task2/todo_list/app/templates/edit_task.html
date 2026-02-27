@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{{title}}</title>
+    <style>
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 10%;
+
+
+            form {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .form-type {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+
+                textarea,
+                input[type='text'] {
+                    padding: 5px;
+                }
+
+                textarea {
+                    height: 60px;
+                }
+
+                button {
+                    height: 35px;
+                    background-color: transparent;
+                    border: none;
+                    background-color: orange;
+                    color: black;
+                    width: 300px;
+                    font-weight: 700;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    transition: all 0.1s;
+                }
+
+                button:hover {
+                    opacity: 0.9;
+                }
+            }
+
+            .form-type_check {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+{% include 'header.html' %}
+
+<body>
+    <div class="edit-form">
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-type">
+                <label for="">Название:</label>
+                <input type="text" name="title" value="{{task_to_edit.title}}">
+            </div>
+
+            <div class="form-type">
+                <label for="">Описание:</label>
+                <textarea name="description">{{task_to_edit.description}}</textarea>
+            </div>
+
+            <div class="form-type_check">
+                <label for="">Выполнена:</label>
+                <input type="checkbox" name="is_completed" {% if task_to_edit.is_completed %}checked{% endif %}>
+            </div>
+
+            <div class="form-type">
+                <button type="submit">Обновить задачу</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

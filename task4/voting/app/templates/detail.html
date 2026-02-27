@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Голосование</h1>
+        <div class="poll-question">
+            {{ poll.question }}
+        </div>
+
+        <form method="post" action="{% url 'vote' poll.id %}">
+            {% csrf_token %}
+            <div class="choices">
+                {% for choice in poll.choices.all %}
+                <div class="choice-item">
+                    <input type="radio" name="choice" id="choice{{ choice.id }}" value="{{ choice.id }}">
+                    <label for="choice{{ choice.id }}">{{ choice.choice_text }}</label>
+                </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn-vote">Проголосовать</button>
+        </form>
+        <a href="{% url 'index' %}" class="btn-back">← Назад к списку</a>
+    </div>
+</body>
+
+</html>

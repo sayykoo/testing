@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        small {
+            a {
+                font-size: 16px;
+                font-weight: 700;
+            }
+
+            a:hover {
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+{% include 'header.html' %}
+
+<body>
+    <div class="wrapper">
+        <section>
+            {% for i in posts %}
+            <div class="post">
+                <h1>{{i.title}}</h1>
+                <p>{{i.description}}</p>
+                <strong>{{i.date}}</strong>
+                <div class="moves">
+                    <a class="delete_post" href="{% url 'delete_post' i.id %}">X</a>
+                    <a class="edit_post" href="{% url 'edit_post' i.id %}">Edit</a>
+                </div>
+                <div class="comments">
+                    <small><a href="{% url 'post_detail' i.id %}">Комментарии: {{i.comments.count}}</a></small>
+                </div>
+            </div>
+            {% endfor %}
+
+        </section>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-type {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .choices-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Создать новое голосование</h1>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-type">
+                <label for="question">Вопрос:</label>
+                <input type="text" id="question" name="question" required>
+            </div>
+
+            <div class="form-type">
+                <label>Варианты ответов:</label>
+                <div class="choices-container">
+                    <div class="choice-input">
+                        <input type="text" name="choices" placeholder="Вариант 1" required>
+                    </div>
+                    <div class="choice-input">
+                        <input type="text" name="choices" placeholder="Вариант 2" required>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">Создать голосование</button>
+        </form>
+    </div>
+</body>
+
+</html>

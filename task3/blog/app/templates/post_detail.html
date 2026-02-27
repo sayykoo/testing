@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <style>
+        .comment_view {
+            display: flex;
+            justify-content: center;
+            padding: 10% 0 10% 0;
+        }
+
+
+        .post_view {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: rgb(186, 186, 186);
+            padding: 100px;
+            border-radius: 10px;
+            gap: 50px;
+        }
+
+        .post_view_detail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+
+
+            p {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .add_comment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            form {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+
+                p {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                }
+
+                button {
+                    width: 200px;
+                }
+            }
+
+            h1 {
+                font-size: 16px;
+            }
+        }
+
+        .comment {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border: 1px solid black;
+            border-radius: 5px;
+            padding: 5px;
+        }
+    </style>
+</head>
+{% include 'header.html' %}
+
+<body>
+    <div class="wrapper_post_views">
+        <section class="comment_view">
+            {% if post.comments.count >= 1 %}
+            <div class="post_view">
+                <div class="post_view_detail">
+                    <h1>
+                        {{post.title}}
+                    </h1>
+                    <p>
+                        <strong>Содержание поста:</strong>
+                        {{post.description}}
+                    </p>
+                </div>
+
+                {% for comment in post.comments.all %}
+                <div class="comment">
+                    <strong>
+                        Автор:
+                        {{comment.author_name}}
+                    </strong>
+                    <strong>
+                        Комментарий:
+                        {{comment.text}}
+                    </strong>
+                </div>
+                {% endfor %}
+
+                <div class="add_comment">
+                    <h1>Оставить комментарий</h1>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{form.as_p}}
+                        <button type="submit">
+                            Оставить комментарий
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <p>Комментариев нет</p>
+            {% endif %}
+        </section>
+
+    </div>
+</body>
+
+</html>

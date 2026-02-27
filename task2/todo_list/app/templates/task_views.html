@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .wrapper{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .task{
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: left;
+            width: 500px;
+            text-align: left;
+            border: 2px solid orange;
+            padding: 40px;
+            border-radius: 5px;
+        }
+
+        .manage_task{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+
+            .edit_task{
+                color: black;
+                background-color: orange;
+                padding: 10px;
+                border-radius: 5px;
+                color: rgb(28, 28, 28);
+                transition: all 0.1s;
+            }
+
+            .edit_task:hover{
+                opacity: 0.7;
+            }
+        }
+    </style>
+    <title>Document</title>
+</head>
+{% include "header.html" %}
+<body>
+    <div class="wrapper">
+        <div class="task">
+            <h1>
+                Задача: <br>
+                {{item.title}}
+            </h1>
+            <p>
+                <strong>Описание задачи:</strong><br>
+                {{item.description}}
+            </p>
+            <p class="status">
+                Статус выполнения задачи:
+                {% if item.is_completed %}
+                <strong style="color: green;">Выполнена</strong>
+                {% else %}
+                <strong style="color: red;">Не выполнена</strong>
+                {% endif %}
+            </p>
+            <div class="manage_task">
+                <a href="{% url 'edit_task' item.id %}" class="edit_task">Редактировать задачу</a>
+                <a href="{% url 'task_delete' item.id %}" class="delete_task" style="color: red;">Удалить</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

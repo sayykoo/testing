@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 10%;
+            form {
+                display: flex;
+                flex-direction: column;
+                width: 200px;
+                gap: 20px;
+
+                input, button{
+                    width: 200px;
+                }
+            }
+        }
+    </style>
+</head>
+{% include 'header.html' %}
+
+<body>
+    <section>
+        <form method="post">
+            {% csrf_token %}
+            {{form.as_p}}
+            <!-- <div class="form-type">
+                <label>Название</label>
+                <input type="text" name="title" value="{{edit.title}}">
+            </div>
+            <div class="form-type">
+                <label>Описание</label>
+                <input type="text" name="description" value="{{edit.description}}">
+            </div>
+            <div class="form-type">
+                <label>Дата</label>
+                <input type="date" name="date" value="{{edit.date}}">
+            </div> -->
+            <div class="form-type">
+                <button type="submit">Изменить</button>
+            </div>
+        </form>
+    </section>
+</body>
+
+</html>

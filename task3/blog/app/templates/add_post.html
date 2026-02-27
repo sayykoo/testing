@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+</head>
+<header>
+    {% include 'header.html' %}
+</header>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-type">
+            <label for="">Название поста:</label>
+            <input type="text" name="title">
+        </div>
+
+        <div class="form-type">
+            <label for="">Описание поста</label>
+            <input type="text" name="description">
+        </div>
+
+        <div class="form-type">
+            <label for="">Дата</label>
+            <input type="date" name="date">
+        </div>
+
+        <div class="form-type">
+            <button type="submit">Создать пост</button>
+        </div>
+    </form>
+</body>
+</html>

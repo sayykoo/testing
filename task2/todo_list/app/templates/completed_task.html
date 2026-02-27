@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Document</title>
+    <style>
+        .tasks {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 50px 0 50px 0;
+
+            .task {
+                display: flex;
+                flex-direction: column;
+                position: relative;
+                gap: 20px;
+                background-color: rgb(248, 167, 15);
+                max-width: 300px;
+                height: 200px;
+                width: 100%;
+                padding: 50px;
+                border-radius: 10px;
+                gap: 20px;
+
+                .task_view {
+                    position: absolute;
+                    bottom: 10px;
+                    left: 10px;
+                    transition: all 0.1s;
+                }
+
+                .task_view:hover{
+                    transform: translateX(10px);
+                }
+
+                h1 {
+                    display: flex;
+                    flex-direction: column;
+                    text-align: center;
+                    font-size: 16px;
+
+                    strong {
+                        font-size: 24px;
+                    }
+                }
+
+                p {
+                    display: flex;
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                .delete_tasks {
+                    position: absolute;
+                    top: 5px;
+                    right: 5px;
+                    color: black;
+                    font-weight: 500;
+                    font-size: 18px;
+                    transition: all 0.1s;
+                }
+
+                .delete_tasks:hover {
+                    opacity: 0.7;
+                }
+            }
+
+        }
+    </style>
+</head>
+{% include "header.html" %}
+
+<body>
+    <section class="tasks">
+    {% for i in items %}
+    {% if i.is_completed %}
+    <div class="task">
+        <h1>
+            <strong>Задача:</strong>
+            {{i.title}}
+        </h1>
+        <p>
+            <strong>Описание:</strong>
+            {{i.description}}
+        </p>
+        <a href="{% url 'task_delete' i.id %}" class="delete_tasks">x</a>
+        {% if i.is_completed %}
+        <div class="completed">
+            <p style="color: rgb(3, 216, 3);">Выполнена</p>
+        </div>
+
+        {% else %}
+        <div class="not_completed">
+            <p style="color: rgb(245, 0, 0);">Не выполнена</p>
+        </div>
+        {% endif %}
+
+    </div>
+    {% endif %}
+    {% endfor %}
+    </section>
+
+</body>
+
+</html>

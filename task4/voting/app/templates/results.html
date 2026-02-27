@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Результаты голосования</h1>
+
+        <div class="poll-question">
+            {{ poll.question }}
+        </div>
+
+        <div class="results">
+            {% for choice in poll.choices.all %}
+            <div class="result-item">
+                <div class="result-header">
+                    <span class="choice-text">{{ choice.choice_text }}</span>
+                    <span class="vote-count">{{ choice.votes }} голос(ов)</span>
+                </div>
+                <div class="progress-bar">
+                    {% with total=poll.choices.all|dictsortreversed:"votes"|first %}
+                    {% if total.votes > 0 %}
+                    <div class="progress-fill" style="width: {% widthratio choice.votes total.votes 100 %}%">
+                        {% widthratio choice.votes total.votes 100 %}%
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="total-votes">
+            {% with total=poll.choices.all|dictsortreversed:"votes"|first %}
+            {% if total.votes > 0 %}
+            Количество голосов: {{ total.votes }} человек(а)
+            {% else %}
+            Нет голосов
+            {% endif %}
+            {% endwith %}
+        </div>
+
+        <a href="{% url 'index' %}" class="btn-back">← Назад к списку</a>
+        <a href="{% url 'detail' poll.id %}" class="btn-vote">Голосовать снова</a>
+    </div>
+</body>
+
+</html>
